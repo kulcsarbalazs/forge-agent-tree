@@ -2,7 +2,7 @@
 name: forge-kb-init
 description: "Set up this project's knowledge base: survey it, ask a few skippable questions, propose a small core (AGENTS.md) with a map of topic files, a policy and a learning rule, and write it after approval. Never overwrites."
 argument-hint: "[write | answers or wishes]"
-allowed-tools: Read, Grep, Glob, Bash(node:*), Edit(./AGENTS.md), Edit(./CLAUDE.md), Edit(./.claude/CLAUDE.md), Edit(./AI/**), Edit(./.gitignore)
+allowed-tools: Read, Grep, Glob, Bash(node "*/scripts/kb.mjs" *), Edit(./AGENTS.md), Edit(./CLAUDE.md), Edit(./.claude/CLAUDE.md), Edit(./AI/**), Edit(./.gitignore)
 ---
 
 # Knowledge base init
@@ -14,7 +14,7 @@ Set up the knowledge base of the project in the working directory: the instructi
 
 Arguments: `$ARGUMENTS`. `write` means the user approved the proposal you made earlier in this conversation: go straight to 4 and write it (if there is no proposal here, say so and start at 1). Other text is answers or wishes: use them, and do not ask them again.
 
-The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob. Run no command but the script, and run it alone: nothing chained before or after it. The templates are in `${CLAUDE_SKILL_DIR}/templates/`; if reading them is refused, `KB init templates` prints them.
+The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob, and run it in the same form: `node "<its path>"`, the path in double quotes and nothing before it, as only that form is allowed without asking. Run no command but the script, and run it alone: nothing chained before or after it. The templates are in `${CLAUDE_SKILL_DIR}/templates/`; if reading them is refused, `KB init templates` prints them.
 
 Without Node (the script is missing, or says Node is too old): go on without it. Survey by reading, copy each file you are about to change to `AI/.kb/backup-<YYYYMMDD-HHMMSS>/` first, and say at the end that the guard and the recorded state were left out.
 

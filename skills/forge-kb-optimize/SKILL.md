@@ -2,7 +2,7 @@
 name: forge-kb-optimize
 description: "Split this project's knowledge base: the core where the balance pays, topic files over their size limit; or tidy what the check found; a full careful pass on request. Plans first, writes only on approval, backs up, never commits."
 argument-hint: "[plan [topic files] | write [numbers] | tidy | tidy full [go] | tidy write [numbers]]"
-allowed-tools: Read, Grep, Glob, Bash(node:*), Edit(./AI/.kb/**)
+allowed-tools: Read, Grep, Glob, Bash(node "*/scripts/kb.mjs" *), Edit(./AI/.kb/**)
 ---
 
 # Knowledge base optimizer
@@ -11,7 +11,7 @@ Optimize the knowledge base of the project in the working directory: the instruc
 
 Arguments: `$ARGUMENTS`. None or `plan`: plan a split of the core (with its balance) and of the topic files over their size limit. `plan` and topic files: plan only those, also one kept whole earlier. `write`: the user approved the last plan (all of it, or the numbers given). `tidy`: propose edits for the last check's findings. `tidy full`: a careful pass over every line of every file, on request only; `tidy full go` confirms it where the script stopped for the estimate. `tidy write`: the user approved the last list of edits (all of them, or the numbers given).
 
-The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob. Run no command but the script, with the Bash tool, and run it alone: nothing chained before or after it. If `node` is missing or the script says Node is too old, tell the user why and stop: the optimizer has no mode without Node.
+The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob, and run it in the same form: `node "<its path>"`, the path in double quotes and nothing before it, as only that form is allowed without asking. Run no command but the script, with the Bash tool, and run it alone: nothing chained before or after it. If `node` is missing or the script says Node is too old, tell the user why and stop: the optimizer has no mode without Node.
 
 ## plan (the default)
 

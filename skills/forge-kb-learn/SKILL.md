@@ -2,7 +2,7 @@
 name: forge-kb-learn
 description: "Harvest what this session (or a past one) taught into the project's knowledge base: by its bar, with evidence, corrections first; writes on its own and logs it, or proposes first. Never commits."
 argument-hint: "[propose | write [items]] [session <id>]"
-allowed-tools: Read, Grep, Glob, Bash(node:*), Edit(./AGENTS.md), Edit(./CLAUDE.md), Edit(./.claude/CLAUDE.md), Edit(./AI/**)
+allowed-tools: Read, Grep, Glob, Bash(node "*/scripts/kb.mjs" *), Edit(./AGENTS.md), Edit(./CLAUDE.md), Edit(./.claude/CLAUDE.md), Edit(./AI/**)
 ---
 
 # Knowledge base learning
@@ -11,7 +11,7 @@ Harvest what the work taught into the knowledge base of the project in the worki
 
 Arguments: `$ARGUMENTS`. `propose` lists the candidates and stops for approval, whatever the project's setting. `write` means the user approved candidates you listed earlier in this conversation (all of them, or the items named): run step 1 (without `--propose`), then go to 6 and write them. `session <id>` harvests a past session of this project instead (its id, or a transcript's path).
 
-The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob. Run no command but the script, and run it alone: nothing chained before or after it.
+The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob, and run it in the same form: `node "<its path>"`, the path in double quotes and nothing before it, as only that form is allowed without asking. Run no command but the script, and run it alone: nothing chained before or after it.
 
 1. Run `KB learn begin . --session ${CLAUDE_SESSION_ID}`, with `--propose` for `propose`; for `session <id>`, `--session <id> --whole` instead. It says the mode, the policy to follow, the sizes, what of the session is left to read, and the backup's stamp.
    - No knowledge base: say so, suggest the forge-kb-init skill, and stop.

@@ -2,7 +2,7 @@
 name: forge-kb-check
 description: "Check the health of this project's knowledge base (CLAUDE.md, AGENTS.md and the topic files they name) - size, repeats, stale text, contradictions, dead references - and say whether to leave, tidy or split it. Read-only: writes only its report."
 argument-hint: "[thorough] [model]"
-allowed-tools: Read, Grep, Glob, Bash(node:*), Edit(./AI/.kb/**)
+allowed-tools: Read, Grep, Glob, Bash(node "*/scripts/kb.mjs" *), Edit(./AI/.kb/**)
 ---
 
 # Knowledge base check
@@ -11,7 +11,7 @@ Check the knowledge base of the project in the working directory: the instructio
 
 Arguments: `$ARGUMENTS`. `thorough` also checks up to 10 statements against the code; `model` means you count the machine part yourself, without Node.
 
-The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob.
+The script, KB below: `node "${CLAUDE_SKILL_DIR}/../../scripts/kb.mjs"`. If that path does not exist, find `scripts/kb.mjs` of the forge-agent-tree plugin with Glob, and run it in the same form: `node "<its path>"`, the path in double quotes and nothing before it, as only that form is allowed without asking.
 
 1. Unless `model` was given, run `KB check prompt .` (with `--thorough` for `thorough`).
    - If `node` is missing, or the script says Node is too old, tell the user why and offer the model mode (`model-mode.md` beside this file). Do not switch to it on your own: it costs tokens and is less exact. Stop there.
